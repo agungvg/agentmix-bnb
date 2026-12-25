@@ -2,8 +2,8 @@
 Deadline 15 Jan 2027 23:59 UTC. Fill 4 links after Lyso tap.
 
 - Project: AgentMix-BNB
-- Codebase: <repo link>
-- App website: <website link>
+- Codebase: https://github.com/agungvg/agentmix-bnb
+- App website: https://agentmix-bnb.vercel.app
 - X post: <x post link>
 - Video pitch: <video link>
 
@@ -18,4 +18,4 @@ BNB layer new. See NOTICE.md.
 
 2/ Proof, not promises: live agent-query block 141,319,739 via mixnet, coverage 5/5 = 100%, exit 15.204.253.244 ≠ direct, sealed-namespace leak audit leaked: 0 PASS.  (162/280)
 
-3/ Allowlisted BSC RPC only, chainId-checked, fail-closed. Built for the BNB Privacy Hackathon, Nym track. Code: <repo link> Demo: <website link> Video: <video link>  (162/280)
+3/ Allowlisted BSC RPC only, chainId-checked, fail-closed. Built for the BNB Privacy Hackathon, Nym track. Code: https://github.com/agungvg/agentmix-bnb Demo: https://agentmix-bnb.vercel.app Video: <video link>  (162/280)
