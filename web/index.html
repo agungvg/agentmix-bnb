@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentMix-BNB — BNB agent traffic through the Nym mixnet</title>
+<meta name="description" content="Route a BNB Chain agent's BSC RPC and price/API traffic through the Nym mixnet. No clearnet fallback. Receipts and a leak audit prove it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111111'/%3E%3Cpath d='M14 44 L26 20 L34 36 L42 20 L50 44' fill='none' stroke='%23f0b90b' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./">
+    <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#111"/><path d="M14 44 L26 20 L34 36 L42 20 L50 44" fill="none" stroke="#f0b90b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="44" r="4" fill="#fff"/><circle cx="50" cy="44" r="4" fill="#fff"/></svg>
+    <span>AgentMix<strong>-BNB</strong></span>
+  </a>
+  <nav>
+    <a href="#proof">Proof</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#limits">Limits</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kicker">BNB Privacy Hackathon · Nym track · Network Privacy for Wallets, Apps and Agents</p>
+    <h1>Your BNB agent leaks its IP, timing and intent on every RPC call. Route it through the mixnet instead.</h1>
+    <p class="lede">AgentMix-BNB sends a BNB Chain agent's BSC JSON-RPC reads and price/API calls through the
+    <strong>Nym mixnet</strong> — fresh identity per task, hostname resolved by the exit, and
+    <strong>no clearnet fallback</strong>. If the tunnel is down, the call fails. Every call returns a receipt;
+    a sealed-namespace audit proves nothing leaked.</p>
+    <p class="rule">The agent's traffic goes through the mixnet, or it does not go at all.</p>
+    <div class="cta">
+      <a class="btn primary" href="#run">Run the demo</a>
+      <a class="btn" href="#proof">See the receipts</a>
+    </div>
+  </section>
+
+  <section id="proof">
+    <h2>Proof, not promises</h2>
+    <p>Fresh live receipts, 2026-12-25, normal network (GitHub Actions run 51700944280):
+    agent-query coverage <strong>5/5 = 100% mixnet</strong>, block 141,319,739, exit 15.204.253.244 ≠ direct,
+    leak audit <code>leaked: 0</code> PASS. Direct leg below is the explicitly labelled comparison probe.</p>
+    <div class="ledger" role="table" aria-label="Smoke test receipts">
+      <div class="row head"><span>Check</span><span>Result</span><span>Evidence</span></div>
+      <div class="row"><span>Agent cycle via mixnet, live</span><span class="mono">block 141,319,739 · coverage 5/5 = 100% · BNB $463.69</span><span><code>examples/live-agent-query.json</code></span></div>
+      <div class="row"><span>Exit-IP proof, live</span><span class="mono">exit 15.204.253.244 ≠ direct 172.170.45.175</span><span><code>examples/live-check.json</code></span></div>
+      <div class="row"><span>Leak audit, live</span><span class="mono">leaked: 0 · PASS, all gating probes</span><span><code>examples/live-audit.md</code></span></div>
+      <div class="row"><span>BSC head, direct comparison leg</span><span class="mono">block 141,318,159 · chainId 56 · gas 0.05 gwei</span><span><code>examples/smoke-direct-block.json</code></span></div>
+      <div class="row"><span>Second allowlisted RPC agrees</span><span class="mono">publicnode block 141,318,169 (10 blocks later)</span><span><code>examples/smoke-direct-block-publicnode.json</code></span></div>
+      <div class="row"><span>Fail-closed, no binary</span><span class="mono">exit 1, ENOENT, zero direct retry</span><span><code>examples/smoke-mixnet-attempt.txt</code></span></div>
+      <div class="row"><span>Fail-closed, gateway unreachable</span><span class="mono">exit 1 after 1 fresh-identity retry</span><span><code>examples/smoke-mixnet-block.stderr.txt</code></span></div>
+      <div class="row"><span>Parent project live mixnet audit</span><span class="mono">leaked: 0 · exit 15.204.253.244 ≠ direct</span><span>AgentMix M2-REPORT §5</span></div>
+      <div class="row"><span>Rotation, 2nd exit</span><span class="mono">40.160.137.75 via us-node3</span><span>AgentMix M2-REPORT §5.1</span></div>
+      <div class="row"><span>Unit tests</span><span class="mono">41 passed, 5 files, tsc clean</span><span><code>npm test</code></span></div>
+    </div>
+    <p class="note"><strong>Reproduce it:</strong> <code>MIXAGENT_NYM_BIN=./nym-socks5-client bash scripts/demo.sh</code>
+    rebuilds, retests and re-runs every receipt. Latency is real (~8.4 s mixnet vs 255 ms direct in compare) —
+    right for polling agents, not MEV, and stated up front.</p>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Allowlisted BSC RPC only.</strong> Four public endpoints — dataseed1, dataseed2, publicnode,
+      bnbchain.org. Anything else is rejected in code; chainId must answer <code>0x38</code> or the receipt is flagged.</li>
+      <li><strong>Official Nym transport.</strong> The <code>nym-socks5-client</code> binary is the only transport.
+      A dependency-free SOCKS5 client in-process sends the hostname to the exit (SOCKS5h) — DNS never resolves locally.</li>
+      <li><strong>Fresh identity, one retry, then fail.</strong> Per-task or per-call rotation; a stall retries once on a
+      fresh identity (nym#7400), then the command exits non-zero. No silent direct path exists to fall back to.</li>
+      <li><strong>Receipts + coverage accounting.</strong> Every leg is labelled <code>mixnet</code> or
+      <code>direct:true</code> (comparison only), so mixnet coverage is a number a judge can audit, not a claim.</li>
+      <li><strong>Leak audit.</strong> Six probes including a sealed network namespace (<code>unshare -Urn</code>):
+      direct DNS and TCP must both fail inside it. Pass = <code>leaked: 0</code>, fail-closed on inconclusive.</li>
+    </ol>
+    <pre class="diagram">BNB agent / dApp
+   │  bscRpcViaMixnet() · bnbPriceViaMixnet()      (library or CLI)
+   ▼
+AgentMix-BNB ── SOCKS5h, hostname to exit ──► nym-socks5-client (fresh identity)
+   │                                               │
+   │  receipts + coverage + audit                  ▼
+   │                                        Nym mixnet ──► exit provider
+   ▼                                               │
+judge-readable proof                               ▼
+                                    BSC RPC (allowlisted) · price API</pre>
+  </section>
+
+  <section id="run">
+    <h2>Run it</h2>
+    <p>Node ≥ 20 and the official <code>nym-socks5-client</code> binary on PATH (or <code>MIXAGENT_NYM_BIN</code>).</p>
+    <div class="cmd"><code>npm ci &amp;&amp; npm run build &amp;&amp; npm test</code><button data-copy="npm ci && npm run build && npm test">Copy</button></div>
+    <div class="cmd"><code>node dist/cli.js bnb agent-query --json</code><button data-copy="node dist/cli.js bnb agent-query --json">Copy</button></div>
+    <div class="cmd"><code>node dist/cli.js bnb compare --json</code><button data-copy="node dist/cli.js bnb compare --json">Copy</button></div>
+    <div class="cmd"><code>node dist/cli.js audit --out examples/audit</code><button data-copy="node dist/cli.js audit --out examples/audit">Copy</button></div>
+    <div class="cmd"><code>node dist/cli.js bnb block --direct --json</code><button data-copy="node dist/cli.js bnb block --direct --json">Copy</button></div>
+    <p class="note">The last command is the labelled direct comparison leg — the only clearnet path in the
+    codebase, and it says so in every receipt it prints.</p>
+  </section>
+
+  <section id="limits">
+    <h2>Honest limits</h2>
+    <ul>
+      <li><strong>Latency:</strong> mixnet TTFB measured ~2.0 s vs ~0.2 s direct (parent project, 10 runs each).
+      Right for agent polling, quotes and monitoring — not for latency-critical MEV.</li>
+      <li><strong>Reads + API calls, not signing:</strong> this routes network traffic. It holds no keys, signs
+      nothing, and broadcasts nothing. Pair it with your wallet/agent signer.</li>
+      <li><strong>Exit trust:</strong> the exit provider sees the destination (not your IP). TLS protects content;
+      metadata protection is the mixnet's job, and rotation spreads it across exits.</li>
+      <li><strong>Pre-existing base, disclosed:</strong> built on AgentMix (Nym Squad League, MIT,
+      github.com/agungvg/agentmix). The BNB layer, presets, CLI family, coverage receipts and this page are new
+      for this hackathon. See <code>NOTICE.md</code>.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>AgentMix-BNB · MIT · Built for the BNB Privacy Hackathon, Nym track ($10,000).
+  Deadline 15 Jan 2027, 23:59 UTC. No server, no keys held, no wallet.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

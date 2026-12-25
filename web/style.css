@@ -1,0 +1,57 @@
+/* AgentMix-BNB demo — ledger/receipt aesthetic. Solid colours, ruled rows,
+   monospace evidence. No gradients, no glass, no decorative cards. */
+:root{
+  --ink:#141414; --muted:#5c5c55; --paper:#f7f5ef; --rule:#d8d3c4;
+  --accent:#b8860b; --accent-ink:#111; --yellow:#f0b90b; --code-bg:#111; --code-ink:#f2ead2;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.55 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+a{color:var(--ink);text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:.8rem 1.2rem;border-bottom:2px solid var(--ink);background:var(--paper);
+  position:sticky;top:0;z-index:2}
+.brand{display:flex;align-items:center;gap:.6rem;font-size:1.15rem;text-decoration:none}
+.brand strong{color:var(--accent)}
+.top nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-weight:600}
+.top nav a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px}
+main{max-width:880px;margin:0 auto;padding:0 1.2rem 3rem}
+.hero{padding:3rem 0 2rem;border-bottom:1px solid var(--rule)}
+.kicker{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 1rem}
+h1{font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1.15;margin:0 0 1rem;letter-spacing:-.01em}
+.lede{font-size:1.08rem;max-width:44rem}
+.rule{display:inline-block;background:var(--yellow);color:var(--accent-ink);font-weight:700;
+  padding:.35rem .7rem;margin:1rem 0}
+.cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.6rem}
+.btn{display:inline-block;padding:.65rem 1.1rem;border:2px solid var(--ink);text-decoration:none;font-weight:700;background:#fff}
+.btn.primary{background:var(--ink);color:#fff}
+.btn:hover{background:var(--yellow);color:var(--accent-ink)}
+section{padding:2.2rem 0;border-bottom:1px solid var(--rule)}
+h2{font-size:1.45rem;margin:0 0 .8rem}
+.ledger{border:2px solid var(--ink);background:#fff;margin:1.2rem 0}
+.ledger .row{display:grid;grid-template-columns:1.2fr 1.6fr 1.2fr;gap:1rem;
+  padding:.65rem .9rem;border-top:1px solid var(--rule);align-items:baseline}
+.ledger .row:first-child{border-top:0}
+.ledger .head{background:var(--ink);color:#fff;font-weight:700;font-size:.85rem;
+  text-transform:uppercase;letter-spacing:.05em}
+.note{border-left:4px solid var(--yellow);padding:.2rem 0 .2rem .9rem;color:#333}
+.steps li{margin:.7rem 0}
+.diagram{background:var(--code-bg);color:var(--code-ink);padding:1rem;overflow-x:auto;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.45}
+.cmd{display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  background:var(--code-bg);color:var(--code-ink);padding:.7rem .9rem;margin:.6rem 0}
+.cmd code{overflow-x:auto;white-space:nowrap}
+.cmd button{flex:none;background:var(--yellow);border:0;color:var(--accent-ink);
+  font-weight:700;padding:.4rem .8rem;cursor:pointer}
+.cmd button:active{transform:translateY(1px)}
+footer{max-width:880px;margin:0 auto;padding:1.4rem 1.2rem 2.4rem;color:var(--muted);font-size:.92rem}
+@media (max-width:640px){
+  .top{flex-direction:column;align-items:flex-start}
+  .ledger .row{grid-template-columns:1fr;gap:.25rem}
+  .ledger .head{display:none}
+  .hero{padding-top:2rem}
+}

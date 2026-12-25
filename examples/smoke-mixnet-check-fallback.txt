@@ -1,0 +1,18 @@
+mixnet call failed (nym-socks5-client init failed (exit 1):
+[2m2026-12-25T01:10:29.092104Z[0m [32m INFO[0m [2mcommon/http-api-client/src/lib.rs[0m[2m:[0m[2m231[0m[2m:[0m Initializing shared HTTP client
+[2m2026-12-25T01:10:29.093479Z[0m [32m INFO[0m [2mcommon/http-api-client/src/dns/mod.rs[0m[2m:[0m[2m518[0m[2m:[0m building new configured resolver
+[2m2026-12-25T01:10:32.866036Z[0m [32m INFO[0m [2mcommon/client-core/src/init/helpers.rs[0m[2m:[0m[2m172[0m[2m:[0m nym api reports 639 gateways
+[2m2026-12-25T01:10:32.867225Z[0m [32m INFO[0m [2mcommon/client-core/src/init/helpers.rs[0m[2m:[0m[2m185[0m[2m:[0m Found 626 valid gateways after filtering
+[2m2026-12-25T01:10:32.872057Z[0m [33m WARN[0m [2mcommon/http-api-client/src/dns/mod.rs[0m[2m:[0m[2m292[0m[2m:[0m primary DNS failed w/ error: no connections available
+[2m2026-12-25T01:10:32.872130Z[0m [33m WARN[0m [2mcommon/client-libs/gateway-client/src/client/websockets.rs[0m[2m:[0m[2m150[0m[2m:[0m Main endpoint failed ws://mainnet-gateway1.nymte.ch:9000/ : resolution failed: hickory-dns resolver error: no connections available, trying fallback : ws://89.145.161.207:9000/
+[2m2026-12-25T01:10:32.872529Z[0m [33m WARN[0m [2mcommon/client-core/src/init/helpers.rs[0m[2m:[0m[2m401[0m[2m:[0m Failed to establish connection with gateway!
+[2m2026-12-25T01:10:32.872668Z[0m [31mERROR[0m [2mclients/socks5/src/main.rs[0m[2m:[0m[2m26[0m[2m:[0m gateway client error (Fo4f4SQLdoyoGkFae5TpVhRVoXCF8UiypLVGtGjujVPf): connection failed: ws://89.145.161.207:9000/: WebSocket protocol error: httparse error: invalid HTTP version); retrying once on a fresh identity
+agentmix-bnb: nym-socks5-client init failed (exit 1):
+[2m2026-12-25T01:10:37.707569Z[0m [32m INFO[0m [2mcommon/http-api-client/src/lib.rs[0m[2m:[0m[2m231[0m[2m:[0m Initializing shared HTTP client
+[2m2026-12-25T01:10:37.709393Z[0m [32m INFO[0m [2mcommon/http-api-client/src/dns/mod.rs[0m[2m:[0m[2m518[0m[2m:[0m building new configured resolver
+[2m2026-12-25T01:10:41.641646Z[0m [32m INFO[0m [2mcommon/client-core/src/init/helpers.rs[0m[2m:[0m[2m172[0m[2m:[0m nym api reports 639 gateways
+[2m2026-12-25T01:10:41.642383Z[0m [32m INFO[0m [2mcommon/client-core/src/init/helpers.rs[0m[2m:[0m[2m185[0m[2m:[0m Found 626 valid gateways after filtering
+[2m2026-12-25T01:10:41.646718Z[0m [33m WARN[0m [2mcommon/http-api-client/src/dns/mod.rs[0m[2m:[0m[2m292[0m[2m:[0m primary DNS failed w/ error: no connections available
+[2m2026-12-25T01:10:41.646768Z[0m [33m WARN[0m [2mcommon/client-libs/gateway-client/src/client/websockets.rs[0m[2m:[0m[2m150[0m[2m:[0m Main endpoint failed ws://mainnet-gateway1.nymte.ch:9000/ : resolution failed: hickory-dns resolver error: no connections available, trying fallback : ws://89.145.161.207:9000/
+[2m2026-12-25T01:10:41.647046Z[0m [33m WARN[0m [2mcommon/client-core/src/init/helpers.rs[0m[2m:[0m[2m401[0m[2m:[0m Failed to establish connection with gateway!
+[2m2026-12-25T01:10:41.647350Z[0m [31mERROR[0m [2mclients/socks5/src/main.rs[0m[2m:[0m[2m26[0m[2m:[0m gateway client error (Fo4f4SQLdoyoGkFae5TpVhRVoXCF8UiypLVGtGjujVPf): connection failed: ws://89.145.161.207:9000/: WebSocket protocol error: httparse error: invalid HTTP version

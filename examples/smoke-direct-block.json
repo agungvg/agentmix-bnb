@@ -1,0 +1,50 @@
+{
+  "transport": "direct",
+  "direct": true,
+  "rpc": "dataseed1",
+  "head": {
+    "chainId": 56,
+    "chainIdOk": true,
+    "blockNumber": 141318159,
+    "gasPriceWei": "50000000",
+    "gasPriceGwei": "0.05"
+  },
+  "receipts": [
+    {
+      "transport": "direct",
+      "direct": true,
+      "rpc": "dataseed1",
+      "rpcUrl": "https://bsc-dataseed1.binance.org",
+      "method": "eth_chainId",
+      "result": "0x38",
+      "httpStatus": 200,
+      "ttfbMs": 2337,
+      "totalMs": 2337,
+      "at": "2026-12-25T01:09:54.462Z"
+    },
+    {
+      "transport": "direct",
+      "direct": true,
+      "rpc": "dataseed1",
+      "rpcUrl": "https://bsc-dataseed1.binance.org",
+      "method": "eth_blockNumber",
+      "result": "0x86c580f",
+      "httpStatus": 200,
+      "ttfbMs": 69,
+      "totalMs": 69,
+      "at": "2026-12-25T01:09:54.534Z"
+    },
+    {
+      "transport": "direct",
+      "direct": true,
+      "rpc": "dataseed1",
+      "rpcUrl": "https://bsc-dataseed1.binance.org",
+      "method": "eth_gasPrice",
+      "result": "0x2faf080",
+      "httpStatus": 200,
+      "ttfbMs": 72,
+      "totalMs": 72,
+      "at": "2026-12-25T01:09:54.607Z"
+    }
+  ]
+}

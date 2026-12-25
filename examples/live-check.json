@@ -1,0 +1,14 @@
+{
+  "directIp": [
+    "172.170.45.175",
+    "172.170.45.175",
+    "172.170.45.175"
+  ],
+  "exitIp": "15.204.253.244",
+  "exitIpDiffersFromDirect": true,
+  "gateway": "gw-us-01.nym.aethergate.org",
+  "provider": "nym-exit.us-node2.oceanus.li",
+  "ttfbMs": 1959,
+  "totalMs": 1959,
+  "status": 200
+}

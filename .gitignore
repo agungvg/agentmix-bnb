@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+audit.json
+audit.md
+docs/demo.mp4
+.env
+.env.*
+*.key
+*.pem
