@@ -1,0 +1,92 @@
+{
+  "transport": "direct",
+  "direct": true,
+  "chainId": 56,
+  "maxBlockLag": 30,
+  "medianBlock": 141601200,
+  "endpoints": [
+    {
+      "name": "dataseed1",
+      "url": "https://bsc-dataseed1.binance.org",
+      "chainId": 56,
+      "blockNumber": 141601199,
+      "latencyMs": 6150,
+      "verdict": "HEALTHY",
+      "blockLag": 1,
+      "reason": "chainId ok, 1 blocks from median"
+    },
+    {
+      "name": "dataseed2",
+      "url": "https://bsc-dataseed2.binance.org",
+      "chainId": 56,
+      "blockNumber": 141601199,
+      "latencyMs": 6096,
+      "verdict": "HEALTHY",
+      "blockLag": 1,
+      "reason": "chainId ok, 1 blocks from median"
+    },
+    {
+      "name": "publicnode",
+      "url": "https://bsc-rpc.publicnode.com",
+      "chainId": 56,
+      "blockNumber": 141601208,
+      "latencyMs": 9796,
+      "verdict": "HEALTHY",
+      "blockLag": -8,
+      "reason": "chainId ok, 8 blocks from median"
+    },
+    {
+      "name": "bnbchain",
+      "url": "https://bsc-dataseed.bnbchain.org",
+      "chainId": 56,
+      "blockNumber": 141601200,
+      "latencyMs": 6401,
+      "verdict": "HEALTHY",
+      "blockLag": 0,
+      "reason": "chainId ok, 0 blocks from median"
+    }
+  ],
+  "healthy": [
+    {
+      "name": "dataseed2",
+      "url": "https://bsc-dataseed2.binance.org",
+      "chainId": 56,
+      "blockNumber": 141601199,
+      "latencyMs": 6096,
+      "verdict": "HEALTHY",
+      "blockLag": 1,
+      "reason": "chainId ok, 1 blocks from median"
+    },
+    {
+      "name": "dataseed1",
+      "url": "https://bsc-dataseed1.binance.org",
+      "chainId": 56,
+      "blockNumber": 141601199,
+      "latencyMs": 6150,
+      "verdict": "HEALTHY",
+      "blockLag": 1,
+      "reason": "chainId ok, 1 blocks from median"
+    },
+    {
+      "name": "bnbchain",
+      "url": "https://bsc-dataseed.bnbchain.org",
+      "chainId": 56,
+      "blockNumber": 141601200,
+      "latencyMs": 6401,
+      "verdict": "HEALTHY",
+      "blockLag": 0,
+      "reason": "chainId ok, 0 blocks from median"
+    },
+    {
+      "name": "publicnode",
+      "url": "https://bsc-rpc.publicnode.com",
+      "chainId": 56,
+      "blockNumber": 141601208,
+      "latencyMs": 9796,
+      "verdict": "HEALTHY",
+      "blockLag": -8,
+      "reason": "chainId ok, 8 blocks from median"
+    }
+  ],
+  "recommended": "dataseed2"
+}

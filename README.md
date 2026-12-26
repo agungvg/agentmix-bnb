@@ -25,11 +25,12 @@ fresh identity per task, fail-closed.
 ## Quick start
 
 ```sh
-npm ci && npm run build && npm test     # 41 tests, deterministic, no network
+npm ci && npm run build && npm test     # 52 tests, deterministic, no network
 
 # needs the official nym-socks5-client binary on PATH (or MIXAGENT_NYM_BIN)
 node dist/cli.js bnb agent-query --json   # one agent cycle, 100% mixnet, coverage receipt
 node dist/cli.js bnb compare --json       # direct vs mixnet: block, latency, exit IP
+node dist/cli.js bnb health --json        # all 4 allowlisted RPCs: chainId + block-lag vs median, fail-closed pick
 node dist/cli.js audit --out examples/audit   # leak audit, leaked: 0 = pass
 node dist/cli.js bnb block --direct --json    # labelled direct comparison leg only
 npm run demo:web                          # static demo page on http://127.0.0.1:4173
@@ -47,6 +48,7 @@ Node ≥ 20. `nym-socks5-client` v1.1.90+ (release `nym-binaries-v2026.23-jakart
 | `bnb price` | BNB/USD price API via mixnet (no `--direct` leg, by design) |
 | `bnb agent-query [--address 0x…]` | One realistic agent cycle: block+gas+price(+balance)+exit-IP proof, coverage receipt |
 | `bnb compare` | Direct vs mixnet side by side: block delta, latency ratio, exit IP ≠ direct |
+| `bnb health` | Probe all 4 allowlisted RPCs; trust = chainId 56 + block within 30 of median, latency ranks survivors only; exit 1 if none healthy (`src/bnb-health.ts`) |
 | `check` | Direct IP (3 samples) vs mixnet exit IP |
 | `audit [--out prefix]` | Six-probe leak audit, JSON + Markdown, `leaked: 0` = pass |
 | `fetch <url>` / `run -- <cmd>` | Any URL / any `ALL_PROXY`-honouring tool through the mixnet |
@@ -92,7 +94,8 @@ flowchart LR
 | Second RPC agrees | publicnode block 141,318,169 | `examples/smoke-direct-block-publicnode.json` |
 | Fail-closed, binary missing | exit 1, ENOENT, no direct retry | `examples/smoke-mixnet-attempt.txt` |
 | Fail-closed, gateway unreachable from build sandbox | exit 1 after 1 fresh-identity retry | `examples/smoke-mixnet-block.stderr.txt` |
-| Tests | 41 passed / 5 files, `tsc` clean | `npm test` |
+| Tests | 52 passed / 6 files, `tsc` clean | `npm test` |
+| Endpoint health, direct comparison leg, 2026-12-26 | 4/4 HEALTHY, median block 141,601,200, lag ≤1 behind | `examples/live-health-direct.json` |
 | Parent-project live mixnet audit (AgentMix, 2026-11-30) | `leaked: 0`, exit 15.204.253.244 ≠ direct 34.215.243.36 | AgentMix M2-REPORT §5 |
 | Parent-project rotation | 2nd exit 40.160.137.75 (us-node3) | AgentMix M2-REPORT §5.1 |
 | Parent-project latency | mixnet TTFB ~2.00 s vs direct ~0.20 s (10 runs each) | AgentMix M2-REPORT §5 |
@@ -109,7 +112,21 @@ fail-closed evidence, not as an open gap.
 Transport/audit core reused from the author's **AgentMix** (Nym Squad
 League, MIT, github.com/agungvg/agentmix). The BNB layer, CLI family,
 coverage receipts, demo site and docs are new for this hackathon.
-Full mapping in [`NOTICE.md`](NOTICE.md).
+Full mapping in [`NOTICE.md`](NOTICE.md); measured overlap and the
+point-by-point difference table are in
+[`DIFFERENTIATION.md`](DIFFERENTIATION.md).
+
+### How this differs from AgentMix
+
+| | AgentMix (parent) | AgentMix-BNB (this repo) |
+|---|---|---|
+| Traffic protected | LLM API calls | BSC JSON-RPC reads + BNB price/API |
+| Chain awareness | none | chainId 56 enforced, block-height sanity |
+| Endpoint policy | any provider preset | 4-endpoint BSC allowlist, everything else refused |
+| Endpoint trust | n/a | `bnb health`: block-lag vs median, stale/wrong-chain rejected, fail-closed pick |
+| Receipts | exit-IP + leak audit | per-call transport receipts + mixnet coverage % + health report |
+| Commands | `check/audit/fetch/run/llm` | `bnb presets/block/balance/price/agent-query/compare/health` + routing proof |
+| Evidence | LLM PONG via mixnet, rotation | BSC block 141,319,739 via mixnet, coverage 5/5, health 4/4 |
 
 ## Limits
 

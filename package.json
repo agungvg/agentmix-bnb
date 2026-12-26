@@ -1,1 +1,45 @@
-{"author":"Agung Permana (Lyso)","bin":{"agentmix-bnb":"dist/cli.js"},"description":"Route a BNB Chain agent's BSC RPC + price/API traffic through the Nym mixnet — no clearnet fallback — and prove it with receipts and a leak audit.","devDependencies":{"@types/node":"^26.6.11","typescript":"^5.9.2","vitest":"^3.2.4"},"engines":{"node":">=20"},"files":["dist","web","README.md","LICENSE","NOTICE.md"],"homepage":"https://github.com/agungvg/agentmix","keywords":["bnb-chain","bsc","nym","mixnet","privacy","ai-agent","socks5"],"license":"MIT","main":"dist/index.js","name":"agentmix-bnb","scripts":{"build":"tsc","demo:web":"node -e \"const h=require('http'),f=require('fs'),p=require('path');h.createServer((q,s)=>{const fp=p.join('web',q.url==='/'?'index.html':q.url);f.readFile(fp,(e,d)=>{if(e){s.writeHead(404);s.end('not found')}else{s.writeHead(200,{'Content-Type':fp.endsWith('.css')?'text/css':fp.endsWith('.js')?'text/javascript':'text/html'});s.end(d)}})}).listen(4173,()=>console.log('demo http://127.0.0.1:4173'))\"","start":"node dist/cli.js","test":"vitest run","typecheck":"tsc --noEmit"},"type":"module","types":"dist/index.d.ts","version":"0.1.0"}
+{
+  "author": "Agung Permana (Lyso)",
+  "bin": {
+    "agentmix-bnb": "dist/cli.js"
+  },
+  "description": "Route a BNB Chain agent's BSC RPC + price/API traffic through the Nym mixnet \u2014 no clearnet fallback \u2014 and prove it with receipts and a leak audit.",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "web",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "homepage": "https://github.com/agungvg/agentmix-bnb",
+  "keywords": [
+    "bnb-chain",
+    "bsc",
+    "nym",
+    "mixnet",
+    "privacy",
+    "ai-agent",
+    "socks5"
+  ],
+  "license": "MIT",
+  "main": "dist/index.js",
+  "name": "agentmix-bnb",
+  "scripts": {
+    "build": "tsc",
+    "demo:web": "node -e \"const h=require('http'),f=require('fs'),p=require('path');h.createServer((q,s)=>{const fp=p.join('web',q.url==='/'?'index.html':q.url);f.readFile(fp,(e,d)=>{if(e){s.writeHead(404);s.end('not found')}else{s.writeHead(200,{'Content-Type':fp.endsWith('.css')?'text/css':fp.endsWith('.js')?'text/javascript':'text/html'});s.end(d)}})}).listen(4173,()=>console.log('demo http://127.0.0.1:4173'))\"",
+    "start": "node dist/cli.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "version": "0.2.0"
+}

@@ -12,6 +12,12 @@ export type {
   JsonRpcRequest, RpcReceipt, Transport,
 } from './bnb.js';
 export {
+  MAX_BLOCK_LAG, pickBestEndpoint, renderHealthReport, scoreEndpoints,
+} from './bnb-health.js';
+export type {
+  EndpointSample, EndpointVerdict, HealthReport, ScoredEndpoint,
+} from './bnb-health.js';
+export {
   DEFAULT_GATEWAY, DEFAULT_PROVIDER, FALLBACK_GATEWAY, LLM_PRESETS,
   NYM_NODES_FEED, getLlmPreset, parseRotateMode,
 } from './presets.js';

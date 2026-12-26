@@ -22,8 +22,11 @@ import {
   decodeHead, getBscRpcPreset, hexToNumber, mixnetCoverage, weiHexToBnb,
   type BscRpcPreset, type CoverageEntry,
 } from './bnb.js';
+import {
+  renderHealthReport, scoreEndpoints, type EndpointSample,
+} from './bnb-health.js';
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 const DIRECT_IP_URL = 'https://checkip.amazonaws.com';
 
 const USAGE = `agentmix-bnb ${VERSION} — BNB agent traffic through the Nym mixnet (no clearnet fallback)
@@ -35,6 +38,7 @@ BNB commands (mixnet by default; --direct = labelled comparison leg only):
   agentmix-bnb bnb price [--json]                    BNB/USD via mixnet
   agentmix-bnb bnb agent-query [--address 0x..]      one agent cycle: block+gas+price(+balance), coverage receipt
   agentmix-bnb bnb compare [--rpc dataseed1]         direct vs mixnet: block, latency, exit IP, coverage
+  agentmix-bnb bnb health [--json]                   probe all 4 allowlisted RPCs: chainId + block-lag vs median + latency, fail-closed pick
 
 Routing proof (from AgentMix):
   agentmix-bnb check [--json]        direct IP (3 samples) vs mixnet exit IP
@@ -293,6 +297,46 @@ async function cmdBnb(o: CliOptions): Promise<number> {
         `exit != direct: ${report.exitIpDiffersFromDirect ? 'YES' : 'NO — NOT PROVEN'}; latency x${report.latencyRatio}`,
         report);
       return report.exitIpDiffersFromDirect ? 0 : 1;
+    }
+    case 'health': {
+      // Probe every allowlisted endpoint (chainId + block height), then let
+      // the pure scorer decide trust: chainId 56 + block within lag of the
+      // median first, latency only ranks survivors. Mixnet by default;
+      // --direct is the labelled comparison leg. Exit 1 when nothing is
+      // healthy — the agent must stop, not downgrade.
+      const probe = async (p: BscRpcPreset, port: number | null): Promise<EndpointSample> => {
+        const started = Date.now();
+        try {
+          const call = <T,>(method: string) => port === null
+            ? bscRpcDirect<T>(p, method)
+            : bscRpcViaMixnet<T>(p, method, [], { socksPort: port, timeoutMs: o.timeoutMs });
+          const chain = await call<string>('eth_chainId');
+          const block = await call<string>('eth_blockNumber');
+          return {
+            name: p.name, url: p.url,
+            chainId: hexToNumber(chain.result),
+            blockNumber: hexToNumber(block.result),
+            latencyMs: Date.now() - started,
+          };
+        } catch (e) {
+          return {
+            name: p.name, url: p.url, chainId: null, blockNumber: null,
+            latencyMs: null, error: (e as Error).message,
+          };
+        }
+      };
+      const samples = o.direct
+        ? await Promise.all(BSC_RPC_PRESETS.map((p) => probe(p, null)))
+        : await withTunnelRetry(o, async (port) => {
+            const out: EndpointSample[] = [];
+            for (const p of BSC_RPC_PRESETS) out.push(await probe(p, port));
+            return out;
+          });
+      const report = scoreEndpoints(samples);
+      print(o,
+        `[${o.direct ? 'direct comparison' : 'mixnet'}] BSC endpoint health\n${renderHealthReport(report)}`,
+        { transport: o.direct ? 'direct' : 'mixnet', direct: o.direct, ...report });
+      return report.recommended ? 0 : 1;
     }
     default:
       console.error(`unknown bnb subcommand "${o.sub}"\n${USAGE}`);

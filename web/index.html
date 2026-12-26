@@ -50,7 +50,8 @@
       <div class="row"><span>Fail-closed, gateway unreachable</span><span class="mono">exit 1 after 1 fresh-identity retry</span><span><code>examples/smoke-mixnet-block.stderr.txt</code></span></div>
       <div class="row"><span>Parent project live mixnet audit</span><span class="mono">leaked: 0 · exit 15.204.253.244 ≠ direct</span><span>AgentMix M2-REPORT §5</span></div>
       <div class="row"><span>Rotation, 2nd exit</span><span class="mono">40.160.137.75 via us-node3</span><span>AgentMix M2-REPORT §5.1</span></div>
-      <div class="row"><span>Unit tests</span><span class="mono">41 passed, 5 files, tsc clean</span><span><code>npm test</code></span></div>
+      <div class="row"><span>Endpoint health, direct leg 2026-12-26</span><span class="mono">4/4 HEALTHY · median block 141,601,200 · lag ≤1</span><span><code>examples/live-health-direct.json</code></span></div>
+      <div class="row"><span>Unit tests</span><span class="mono">52 passed, 6 files, tsc clean</span><span><code>npm test</code></span></div>
     </div>
     <p class="note"><strong>Reproduce it:</strong> <code>MIXAGENT_NYM_BIN=./nym-socks5-client bash scripts/demo.sh</code>
     rebuilds, retests and re-runs every receipt. Latency is real (~8.4 s mixnet vs 255 ms direct in compare) —
@@ -83,12 +84,30 @@ judge-readable proof                               ▼
                                     BSC RPC (allowlisted) · price API</pre>
   </section>
 
+
+  <section id="health">
+    <h2>Endpoint health: never trust speed alone</h2>
+    <p>A fast RPC can still be stale or on the wrong chain. <code>bnb health</code> probes all four
+    allowlisted endpoints and trusts one only when <strong>chainId = 56</strong> and its block height is
+    within <strong>30 blocks of the median</strong> of responders. Latency ranks survivors only.
+    Nothing healthy = exit 1, agent stops. Try the scorer on sample data:</p>
+    <div class="cta">
+      <button class="btn" data-health="healthy">All healthy</button>
+      <button class="btn" data-health="stale">Fastest is stale</button>
+      <button class="btn" data-health="wrongchain">Wrong chain</button>
+    </div>
+    <div class="ledger" id="health-out" aria-live="polite"></div>
+    <p class="note">Sample data for the demo scorer; the live receipt is
+    <code>examples/live-health-direct.json</code> (4/4 HEALTHY, median block 141,601,200, direct comparison leg).</p>
+  </section>
+
   <section id="run">
     <h2>Run it</h2>
     <p>Node ≥ 20 and the official <code>nym-socks5-client</code> binary on PATH (or <code>MIXAGENT_NYM_BIN</code>).</p>
     <div class="cmd"><code>npm ci &amp;&amp; npm run build &amp;&amp; npm test</code><button data-copy="npm ci && npm run build && npm test">Copy</button></div>
     <div class="cmd"><code>node dist/cli.js bnb agent-query --json</code><button data-copy="node dist/cli.js bnb agent-query --json">Copy</button></div>
     <div class="cmd"><code>node dist/cli.js bnb compare --json</code><button data-copy="node dist/cli.js bnb compare --json">Copy</button></div>
+    <div class="cmd"><code>node dist/cli.js bnb health --json</code><button data-copy="node dist/cli.js bnb health --json">Copy</button></div>
     <div class="cmd"><code>node dist/cli.js audit --out examples/audit</code><button data-copy="node dist/cli.js audit --out examples/audit">Copy</button></div>
     <div class="cmd"><code>node dist/cli.js bnb block --direct --json</code><button data-copy="node dist/cli.js bnb block --direct --json">Copy</button></div>
     <p class="note">The last command is the labelled direct comparison leg — the only clearnet path in the

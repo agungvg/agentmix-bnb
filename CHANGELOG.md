@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 — 2026-12-26 (local, unpublished)
+- New: `src/bnb-health.ts` — BSC endpoint health scoring (chainId 56 +
+  block-lag vs median of allowlisted responders, latency ranks only
+  survivors, fail-closed pick) + `bnb health` CLI + 11 tests.
+- New: `DIFFERENTIATION.md` — measured overlap vs parent AgentMix and
+  what is new BNB substance.
+- Web demo: endpoint-health panel. package.json homepage corrected to
+  this repo.
+
 ## 0.1.0 — 2026-12-25
 - BNB Privacy Hackathon (Nym track) build.
 - New: `src/bnb.ts` — allowlisted BSC RPC presets, JSON-RPC via mixnet,
