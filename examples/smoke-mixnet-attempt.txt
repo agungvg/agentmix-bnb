@@ -1,2 +1,0 @@
-mixnet call failed (cannot run nym-socks5-client: spawn nym-socks5-client ENOENT — is nym-socks5-client installed?); retrying once on a fresh identity
-agentmix-bnb: cannot run nym-socks5-client: spawn nym-socks5-client ENOENT — is nym-socks5-client installed?
